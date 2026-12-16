@@ -1,0 +1,9 @@
+# Build and test output
+build/
+twister-out*/
+validation/
+
+# Python
+__pycache__/
+*.pyc
+.venv/

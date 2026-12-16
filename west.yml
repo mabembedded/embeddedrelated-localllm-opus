@@ -1,0 +1,29 @@
+# West manifest: this repository is the manifest repo of its workspace.
+#
+#   west init -m <repo-url> <workspace> && cd <workspace> && west update
+#
+# Pins Zephyr and fetches only the modules this application needs.
+manifest:
+  version: "1.0"
+
+  remotes:
+    - name: zephyrproject-rtos
+      url-base: https://github.com/zephyrproject-rtos
+
+  projects:
+    - name: zephyr
+      remote: zephyrproject-rtos
+      revision: v4.5.0
+      import:
+        name-allowlist:
+          - cmsis                  # CMSIS (Cortex-M core headers)
+          - cmsis_6
+          - hal_nordic             # nRF52840 drivers (nrfx), BLE controller support
+          - segger                 # RTT / SystemView support used by Nordic boards
+          - picolibc               # C library
+          - mbedtls                # BT host crypto on native_sim (unit tests)
+          - tf-psa-crypto
+          - tf-psa-crypto-drivers
+
+  self:
+    path: ble-led-switch

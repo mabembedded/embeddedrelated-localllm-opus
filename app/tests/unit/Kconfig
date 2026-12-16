@@ -1,0 +1,5 @@
+config APP_BATTERY_MOCK_PERIOD_S
+	int "Mock battery drain period (seconds)"
+	default 3600
+
+source "Kconfig.zephyr"

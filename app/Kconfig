@@ -1,0 +1,9 @@
+mainmenu "BLE LED/Switch application"
+
+config APP_BATTERY_MOCK_PERIOD_S
+	int "Mock battery drain period (seconds)"
+	default 10
+	help
+	  The mocked battery level drops by 1 % every this many seconds.
+
+source "Kconfig.zephyr"
